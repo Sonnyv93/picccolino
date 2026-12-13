@@ -2,42 +2,36 @@
 
 ## Active
 
-- [ ] **Set up /watch-reel on the Mac** - due Mon Dec 14, 2026
+- [ ] **Set up the reel tools on the Mac** - due Mon Dec 14, 2026
   - `git pull` the `claude/amazing-lamport-d66elw` branch
   - Install tools once: `brew install ffmpeg && pip install yt-dlp faster-whisper`
-  - Test with an Instagram link: `/watch-reel <link>` (links and audio transcripts are untested so far)
-  - If Instagram asks for a login, add `--cookies-from-browser chrome` to the yt-dlp call in `scripts/watch_reel.py`
-- [ ] **Set up Remote Control so reels can be sent from the phone** - due Mon Dec 14, 2026
-  - Do this after the /watch-reel setup above
-  - On the Mac, in Terminal: go to the `piccolino-site` folder and run `claude remote-control` (or use the Claude desktop app)
-  - Check the session shows up in the Claude app on the phone
-  - Test the flow: Instagram → Share → Copy link → Claude app → `/watch-reel <paste>`
-  - Mac must be on and awake with the session running
-- [ ] **Decide: install the `/watch` plugin or build our own video watcher** - due Mon Dec 14, 2026
-  - Option A: find the `/watch` plugin repo (`bradautom…` / `watch@claude-vide…`, name cut off in the reel), read its code, then install
-  - Option B: build our own in picccolino (ffmpeg frames + WhisperX transcript, no API key)
-- [ ] **If Option A: get a Gemini API key from Google AI Studio** - due Mon Dec 14, 2026
-  - The Claude Code environment would also need to allow Google's Gemini API host
-- [ ] **Add the "merge frames + transcript into a timeline" prompt as a skill** - due Mon Dec 14, 2026
-  - Beats: timestamp, on screen, spoken, what changed
-  - Read for structure: open, hold, turn, close; mark inferences and gaps; end with top 3 observations with timestamps
-- [ ] **Pick which reel-editing steps to automate first** - due Mon Dec 14, 2026
-  - From @aidendjohnston's 7 steps: hook, rough cut, subtitles, music, b-roll, transitions, call to action
-- [ ] **Set up a hooks library** (`hooks.md` of proven hook patterns) - due Mon Dec 14, 2026
-- [ ] **Build the rough-cut script** - due Mon Dec 14, 2026
-  - WhisperX word timestamps → cut breaths and gaps over 0.1s, keep the better take of repeated lines
-- [ ] **Build the subtitles script** - due Mon Dec 14, 2026
-  - About 3 words per caption, no caption held over silence, outputs a `.ass` subtitle file
-- [ ] **Start a music library** (`music-library.md` grouped by mood: Hype / Uplifting / Emotional / Tense / Cool-Fun) - due Mon Dec 14, 2026
-- [ ] **Set up b-roll folders and a filing rule** - due Mon Dec 14, 2026
-  - Talking head → `talking-head/`; reusable → `b-roll/<category>/`; one reel only → `reel-source/<slug>/`
+  - First run downloads the speech model (needs internet); after that transcripts work offline
+- [ ] **Test /edit-reel on a real trading clip** - due Mon Dec 14, 2026
+  - `/edit-reel trading <raw clip>`: check the cut doesn't clip words and the captions line up
+  - Only tested on a made-up clip so far, with no real speech model
+- [ ] **Fill in the trading music library** (`reels/accounts/trading/music-library.md`) - due Mon Dec 14, 2026
+  - Add a few tracks per mood; prefer Instagram in-app audio for copyrighted songs
 
 ## Waiting On
 
 ## Someday
 
+- [ ] **Set up Remote Control** to paste reel links from the phone straight into a Mac session
+  - Less needed now: Muse downloads reels from a link
 - [ ] **Auto zoom transitions** every few seconds
 - [ ] **Playwright screenshots** of websites for b-roll
 - [ ] **Look into ManyChat** for comment-keyword auto DMs (shown at $39/mo)
+- [ ] **Look at the `/watch` plugin** (needs a Gemini API key) if /watch-reel isn't enough
 
 ## Done
+
+- [x] ~~Decide: `/watch` plugin or our own video watcher~~ - built our own: /watch-reel (Dec 13)
+- [x] ~~Add the "merge frames + transcript into a timeline" prompt as a skill~~ - part of /watch-reel (Dec 13)
+- [x] ~~Get a Gemini API key~~ - not needed, we built our own watcher (Dec 13)
+- [x] ~~Pick which reel-editing steps to automate first~~ - rough cut, subtitles, hooks, music, b-roll (Dec 13)
+- [x] ~~Set up a hooks library~~ - `reels/accounts/<account>/hooks.md`, separate for trading and Piccolino (Dec 13)
+- [x] ~~Build the rough-cut script~~ - `scripts/rough_cut.py` (Dec 13)
+- [x] ~~Build the subtitles script~~ - `scripts/captions.py`, a caption style per account (Dec 13)
+- [x] ~~Start a music library~~ - mood templates per account (Dec 13)
+- [x] ~~Set up b-roll folders and a filing rule~~ - `reels/accounts/<account>/`, rule in `reels/README.md` (Dec 13)
+- [x] ~~/edit-reel command~~ - ties it together per account (Dec 13)

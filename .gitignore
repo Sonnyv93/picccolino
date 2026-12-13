@@ -40,3 +40,16 @@ next-env.d.ts
 
 # reels downloaded by /watch-reel
 /.reels/
+
+# reel media stays local (too big for git); folder structure is kept with .gitkeep
+/reels/accounts/**/*.mp4
+/reels/accounts/**/*.mov
+/reels/accounts/**/*.MOV
+/reels/accounts/**/*.MP4
+/reels/accounts/**/*.mp3
+/reels/accounts/**/*.wav
+/reels/accounts/**/*.m4a
+/reels/accounts/**/*.jpg
+/reels/accounts/**/*.jpeg
+/reels/accounts/**/*.png
+/reels/accounts/**/*.heic
