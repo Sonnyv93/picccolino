@@ -7,6 +7,12 @@
   - Install tools once: `brew install ffmpeg && pip install yt-dlp faster-whisper`
   - Test with an Instagram link: `/watch-reel <link>` (links and audio transcripts are untested so far)
   - If Instagram asks for a login, add `--cookies-from-browser chrome` to the yt-dlp call in `scripts/watch_reel.py`
+- [ ] **Set up Remote Control so reels can be sent from the phone** - due Mon Dec 14, 2026
+  - Do this after the /watch-reel setup above
+  - On the Mac, in Terminal: go to the `piccolino-site` folder and run `claude remote-control` (or use the Claude desktop app)
+  - Check the session shows up in the Claude app on the phone
+  - Test the flow: Instagram → Share → Copy link → Claude app → `/watch-reel <paste>`
+  - Mac must be on and awake with the session running
 - [ ] **Decide: install the `/watch` plugin or build our own video watcher** - due Mon Dec 14, 2026
   - Option A: find the `/watch` plugin repo (`bradautom…` / `watch@claude-vide…`, name cut off in the reel), read its code, then install
   - Option B: build our own in picccolino (ffmpeg frames + WhisperX transcript, no API key)
