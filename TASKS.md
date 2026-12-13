@@ -2,6 +2,11 @@
 
 ## Active
 
+- [ ] **Set up /watch-reel on the Mac** - due Mon Dec 14, 2026
+  - `git pull` the `claude/amazing-lamport-d66elw` branch
+  - Install tools once: `brew install ffmpeg && pip install yt-dlp faster-whisper`
+  - Test with an Instagram link: `/watch-reel <link>` (links and audio transcripts are untested so far)
+  - If Instagram asks for a login, add `--cookies-from-browser chrome` to the yt-dlp call in `scripts/watch_reel.py`
 - [ ] **Decide: install the `/watch` plugin or build our own video watcher** - due Mon Dec 14, 2026
   - Option A: find the `/watch` plugin repo (`bradautom…` / `watch@claude-vide…`, name cut off in the reel), read its code, then install
   - Option B: build our own in picccolino (ffmpeg frames + WhisperX transcript, no API key)
