@@ -8,8 +8,9 @@
   - Only tested on a made-up clip so far, with no real speech model
 - [ ] **Fill in the trading music library** in Mission Control (Content planet → Music by mood → Add track) - due Mon Dec 14, 2026
   - Add a few tracks per mood; prefer Instagram in-app audio for copyrighted songs
-- [ ] **Video Watcher planet** in Mission Control: run /watch-reel-style breakdowns from a planet
-  - Then run it through all of ICT's content (needs the Mac: YouTube is blocked in the cloud)
+- [ ] **Paste ICT playlist links into the Video Watcher (Paths) planet**, then tap Start watching
+  - Order: 2016/17 core content → first presentation content → all-time lectures → how to build narrative lectures
+  - Needs yt-dlp on the Mac (brew install yt-dlp) and Mission Control left open
 
 ## Notes
 
@@ -27,6 +28,9 @@
 - [ ] **Look at the `/watch` plugin** (needs a Gemini API key) if /watch-reel isn't enough
 
 ## Done
+
+- [x] ~~Video Watcher planet (Paths)~~ - playlists → transcript + frames → Claude study notes, ask across notes (Dec 13)
+- [x] ~~Thumbnails (The Colossal) and Ready to Post (Wings of Freedom) planets~~ - auto thumbnails for finished videos (Dec 13)
 
 - [x] ~~Set up the reel tools on the Mac~~ - ffmpeg, yt-dlp, faster-whisper installed (Dec 14)
 - [x] ~~Move trading hooks, music and edited reels into Mission Control's Content planet~~ (Dec 14)
