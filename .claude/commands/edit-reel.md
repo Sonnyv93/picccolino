@@ -16,12 +16,24 @@ Edit this reel: $ARGUMENTS
      the user captions need a transcript, so they're skipped this time.
 4. Captions (only if `cut.words.json` exists):
    `python3 scripts/captions.py <slug folder>/cut.words.json --burn <slug folder>/cut.mp4 --style <account>`
-5. Hook check: read the first sentence from `cut.words.json`. Compare it with
-   `reels/accounts/<account>/hooks.md`, say which pattern it matches (or that it matches none),
-   and suggest a stronger first line using that account's patterns. Add a row to the used-hooks
-   log in that file with today's date, the hook and the pattern number.
-6. Music: suggest a mood and, if `reels/accounts/<account>/music-library.md` has tracks under it,
-   one track. Don't download anything unless the user asks.
+5. Hook check: read the first sentence from `cut.words.json`.
+   - **Trading:** the hooks live in Mission Control, not in this repo. `GET http://localhost:5174/api/reelkit`
+     and use `hooks.patterns` (numbered templates + examples), `hooks.proven` (Reel Lab formats with
+     their best views), `hooks.rules` and `hooks.used` (what was already posted). Say which pattern the
+     hook matches (or that it matches none), check it against the rules, and suggest a stronger first
+     line. Then log it:
+     `POST http://localhost:5174/api/reelkit/hook-used` with JSON
+     `{"hook": "<exact first line>", "pattern": <number, "proven", or null>, "reel": "<slug>", "source": "edit-reel"}`.
+     If Mission Control isn't running, read `~/projects/command-center/mc-reelkit.json` (the same data,
+     under `data`) for the check, don't write to it, and tell the user the hook wasn't logged so they can
+     log it with "Log as used" on the Content planet.
+   - **Piccolino:** compare it with `reels/accounts/piccolino/hooks.md` and add a row to the used-hooks
+     log in that file with today's date, the hook and the pattern number.
+6. Music: suggest a mood and, if that mood has tracks, one track (starred ones first). Don't download
+   anything unless the user asks.
+   - **Trading:** use `music.moods` from the same `/api/reelkit` response (each mood has `useFor` and
+     `tracks`).
+   - **Piccolino:** use `reels/accounts/piccolino/music-library.md`.
 7. Mission Control (trading account only; skip for Piccolino): tick today's reel in the
    SV Command Mission Control app at `~/projects/command-center` (runs on localhost:5174).
    If that folder doesn't exist, say so in one line and skip this step.
