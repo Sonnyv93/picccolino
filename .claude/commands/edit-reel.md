@@ -22,5 +22,21 @@ Edit this reel: $ARGUMENTS
    log in that file with today's date, the hook and the pattern number.
 6. Music: suggest a mood and, if `reels/accounts/<account>/music-library.md` has tracks under it,
    one track. Don't download anything unless the user asks.
-7. Reply with: the final video path, seconds removed by the cut, the hook verdict, and the
-   music suggestion. Keep it short.
+7. Content planner (trading account only; Piccolino has no planner, skip this step):
+   use the Notion tools to put the reel in the **Content** database
+   (data source `collection://3e30988b-67d3-42fc-beba-feba4fe09e1d`, under Home).
+   - First query it for a row that is not Posted whose Hook matches this reel's first line or
+     topic (e.g. it was planned as Idea / Scripted / Filmed). If one exists, update that row
+     instead of making a new one.
+   - Otherwise create a new row with:
+     - **Hook**: the reel's first sentence (the hook as spoken)
+     - **Status**: `Edited`
+     - **Platform**: `IG`
+     - **Pillar**: the best fit of `Trading psychology`, `Health`, `Nervous system`,
+       `ICT education`, `top of funnnel` (spelled exactly like that). Leave it empty if unsure.
+     - **Post date**: leave empty unless the user gave one
+   - In the page body, write the final video path, the hook pattern, and the music suggestion.
+   - If the Notion tools aren't available, say so in one line and carry on; never fail the edit
+     because of this step.
+8. Reply with: the final video path, seconds removed by the cut, the hook verdict, the music
+   suggestion, and the Notion link (or that it wasn't added). Keep it short.
