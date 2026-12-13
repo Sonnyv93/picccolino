@@ -37,3 +37,6 @@ next-env.d.ts
 
 # original camera files (kept locally, not deployed)
 /source-media/
+
+# reels downloaded by /watch-reel
+/.reels/
