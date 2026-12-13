@@ -8,6 +8,12 @@
   - Only tested on a made-up clip so far, with no real speech model
 - [ ] **Fill in the trading music library** in Mission Control (Content planet → Music by mood → Add track) - due Mon Dec 14, 2026
   - Add a few tracks per mood; prefer Instagram in-app audio for copyrighted songs
+- [ ] **Video Watcher planet** in Mission Control: run /watch-reel-style breakdowns from a planet
+  - Then run it through all of ICT's content (needs the Mac: YouTube is blocked in the cloud)
+
+## Notes
+
+- Trading: if London does ~80% of the daily range, avoid the NY session open (Dec 13)
 
 ## Waiting On
 
