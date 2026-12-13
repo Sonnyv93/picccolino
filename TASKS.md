@@ -2,14 +2,11 @@
 
 ## Active
 
-- [ ] **Set up the reel tools on the Mac** - due Mon Dec 14, 2026
-  - `git pull` the `claude/amazing-lamport-d66elw` branch
-  - Install tools once: `brew install ffmpeg && pip install yt-dlp faster-whisper`
-  - First run downloads the speech model (needs internet); after that transcripts work offline
 - [ ] **Test /edit-reel on a real trading clip** - due Mon Dec 14, 2026
   - `/edit-reel trading <raw clip>`: check the cut doesn't clip words and the captions line up
+  - Check it shows up in Mission Control's Content planet (Edited reels) and ticks today's slot
   - Only tested on a made-up clip so far, with no real speech model
-- [ ] **Fill in the trading music library** (`reels/accounts/trading/music-library.md`) - due Mon Dec 14, 2026
+- [ ] **Fill in the trading music library** in Mission Control (Content planet → Music by mood → Add track) - due Mon Dec 14, 2026
   - Add a few tracks per mood; prefer Instagram in-app audio for copyrighted songs
 
 ## Waiting On
@@ -24,6 +21,10 @@
 - [ ] **Look at the `/watch` plugin** (needs a Gemini API key) if /watch-reel isn't enough
 
 ## Done
+
+- [x] ~~Set up the reel tools on the Mac~~ - ffmpeg, yt-dlp, faster-whisper installed (Dec 14)
+- [x] ~~Move trading hooks, music and edited reels into Mission Control's Content planet~~ (Dec 14)
+- [x] ~~Put Mission Control on GitHub~~ - private repo Sonnyv93/command-center, data files kept on the Mac (Dec 14)
 
 - [x] ~~Decide: `/watch` plugin or our own video watcher~~ - built our own: /watch-reel (Dec 13)
 - [x] ~~Add the "merge frames + transcript into a timeline" prompt as a skill~~ - part of /watch-reel (Dec 13)
