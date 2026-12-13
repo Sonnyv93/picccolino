@@ -11,7 +11,7 @@ One set of tools, separate content per account.
 | Command / script | What it does |
 |------------------|--------------|
 | `/watch-reel <link or file>` | Breaks down someone else's reel: timeline, hook, structure, what to copy |
-| `/edit-reel <account> <raw video>` | Rough cut + captions for your own reel, using that account's folder; trading reels are added to the Notion **Content** planner as Edited |
+| `/edit-reel <account> <raw video>` | Rough cut + captions for your own reel, using that account's folder; trading reels are ticked off in Mission Control (`~/projects/command-center`) |
 | `scripts/rough_cut.py` | Cuts pauses (silence mode) or gaps between words and repeated lines (words mode) |
 | `scripts/captions.py` | 3-word punchy captions as `.ass`, optionally burned into the video |
 | `scripts/watch_reel.py` | Frames + transcript used by `/watch-reel` |

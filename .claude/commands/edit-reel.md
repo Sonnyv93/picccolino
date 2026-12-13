@@ -22,21 +22,25 @@ Edit this reel: $ARGUMENTS
    log in that file with today's date, the hook and the pattern number.
 6. Music: suggest a mood and, if `reels/accounts/<account>/music-library.md` has tracks under it,
    one track. Don't download anything unless the user asks.
-7. Content planner (trading account only; Piccolino has no planner, skip this step):
-   use the Notion tools to put the reel in the **Content** database
-   (data source `collection://3e30988b-67d3-42fc-beba-feba4fe09e1d`, under Home).
-   - First query it for a row that is not Posted whose Hook matches this reel's first line or
-     topic (e.g. it was planned as Idea / Scripted / Filmed). If one exists, update that row
-     instead of making a new one.
-   - Otherwise create a new row with:
-     - **Hook**: the reel's first sentence (the hook as spoken)
-     - **Status**: `Edited`
-     - **Platform**: `IG`
-     - **Pillar**: the best fit of `Trading psychology`, `Health`, `Nervous system`,
-       `ICT education`, `top of funnnel` (spelled exactly like that). Leave it empty if unsure.
-     - **Post date**: leave empty unless the user gave one
-   - In the page body, write the final video path, the hook pattern, and the music suggestion.
-   - If the Notion tools aren't available, say so in one line and carry on; never fail the edit
-     because of this step.
+7. Mission Control (trading account only; skip for Piccolino): tick today's reel in the
+   SV Command Mission Control app at `~/projects/command-center` (runs on localhost:5174).
+   If that folder doesn't exist, say so in one line and skip this step.
+   a. Read `src/schedule/reels.ts` to get today's reel slots (id + label) for today's weekday.
+      Pick the slot this reel is (e.g. `review` market review, `trade`, `outlook`, `news`,
+      `fpwick`). If it isn't obvious, ask the user which one.
+   b. Before writing anything, find how the app loads and saves `mc-content.json`
+      (search `server/`, `vite.config.ts` and `src/` for `mc-content`). Work out whether the
+      app re-reads the file from disk (on load, focus, or polling) or only keeps it in memory
+      and overwrites it on save.
+      - If the server has a save endpoint (e.g. a POST route) and the app is running, use that
+        endpoint so the open app stays in sync.
+      - Else, if the app re-reads the file, edit the file directly.
+      - Else, don't write: tell the user to tick it in the Content panel, and why.
+   c. When writing the file: copy it to `mc-content.before-edit-reel.json` first (never touch the
+      app's own `.prev` / `.before-*` backups), then set `data["YYYY-MM-DD"][<slot>] = true` for
+      today's local date, creating that day's object if needed and keeping every other key, and
+      set `savedAt` to the current ISO time. Write valid JSON with the same formatting style.
+   d. Tell the user: which slot was ticked, and to refresh Mission Control if it was open.
+   e. Never fail the edit because of this step.
 8. Reply with: the final video path, seconds removed by the cut, the hook verdict, the music
-   suggestion, and the Notion link (or that it wasn't added). Keep it short.
+   suggestion, and which Mission Control box was ticked (or why not). Keep it short.
