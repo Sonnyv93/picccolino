@@ -15,7 +15,7 @@
 ## Notes
 
 - Trading: if London does ~80% of the daily range, avoid the NY session open (Dec 13)
-- Trading (ICT): on NASDAQ (NQ), the first presented fair value gap of every hour must be 40 ticks or 4 handles. When the first presented FVG and the first presented reflection overlap, that hour is most likely a consolidation (Dec 15). Size to confirm: 4 handles = 16 ticks; 40 ticks = 10 handles
+- Trading (ICT): on NASDAQ (NQ), the first presented fair value gap of every hour must be at least 40 ticks (10 handles). When the first presented FVG and the first presented reflection overlap, that hour is most likely a consolidation (Dec 15)
 
 ## Waiting On
 
