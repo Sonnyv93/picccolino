@@ -77,13 +77,13 @@ export default function Kitchen() {
     >
       <div
         aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(168,171,110,0.12),transparent_65%)]"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(179,167,95,0.12),transparent_65%)]"
       />
 
       <div className="relative mx-auto max-w-6xl px-6">
         <p className="eyebrow mb-6 text-center">On the Line</p>
         <h2 className="display-xl glass-text mb-14 text-center font-display md:mb-20">
-          Plated to order<span className="glass-text-olive italic">.</span>
+          Plated to order<span className="glass-text-gold italic">.</span>
         </h2>
 
         <div className="mx-auto grid max-w-3xl gap-10 sm:grid-cols-2 md:gap-14">
@@ -97,6 +97,7 @@ export default function Kitchen() {
                   loop
                   playsInline
                   preload="metadata"
+                  poster={c.src.replace(".mp4", "-poster.jpg")}
                 >
                   <source src={c.src} type="video/mp4" />
                 </video>

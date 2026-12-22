@@ -50,18 +50,18 @@ export default function MenuSection() {
   };
 
   return (
-    <section ref={sectionRef} id="menu" className="relative bg-surface py-28 md:py-40">
+    <section ref={sectionRef} id="menu" className="edge-gold relative bg-surface py-28 md:py-40">
       <div className="mx-auto max-w-6xl px-6">
         <p className="eyebrow mb-6">The Menu</p>
         <h2 className="display-xl glass-text mb-16 font-display md:mb-24">
           Cooked like home,
           <br />
-          <span className="glass-text-olive italic">lunch &amp; dinner.</span>
+          <span className="glass-text-gold italic">lunch &amp; dinner.</span>
         </h2>
 
         <div className="gap-16 md:grid md:grid-cols-[200px_1fr]">
           {/* Sticky category nav (horizontal chips on mobile, side rail on desktop) */}
-          <nav className="sticky top-[66px] z-20 -mx-6 mb-10 flex gap-6 overflow-x-auto border-b border-cream/10 bg-surface/90 px-6 py-4 backdrop-blur md:top-24 md:mx-0 md:h-fit md:flex-col md:gap-4 md:border-none md:bg-transparent md:p-0 md:backdrop-blur-0">
+          <nav aria-label="Menu sections" className="sticky top-[66px] z-20 -mx-6 mb-10 flex gap-6 overflow-x-auto border-b border-cream/10 bg-surface/90 px-6 py-4 backdrop-blur md:top-24 md:mx-0 md:h-fit md:flex-col md:gap-4 md:border-none md:bg-transparent md:p-0 md:backdrop-blur-0">
             {menu.categories.map((cat) => (
               <button
                 key={cat.id}

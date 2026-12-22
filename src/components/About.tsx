@@ -50,14 +50,14 @@ export default function About() {
       className="mx-auto grid max-w-6xl gap-12 px-6 py-28 md:grid-cols-2 md:items-center md:gap-20 md:py-44"
     >
       <div className="about-image relative aspect-[9/10] will-change-transform">
-        {/* soft olive glow behind the floating dish */}
+        {/* soft gold glow behind the floating dish */}
         <div
           aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(circle_at_50%_58%,rgba(168,171,110,0.16),transparent_66%)]"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_50%_58%,rgba(179,167,95,0.16),transparent_66%)]"
         />
         <Image
-          src="/photos/cutouts/eggplant-parm.webp"
-          alt="Eggplant parmigiana stacked tall under red sauce and melted mozzarella, over spaghetti"
+          src="/photos/plates/eggplant-parm.webp"
+          alt="Eggplant parmigiana stacked tall under red sauce and melted mozzarella over spaghetti, served at Piccolino in Toms River"
           fill
           className="dish-cutout object-contain"
           sizes="(min-width: 768px) 45vw, 100vw"
@@ -69,7 +69,7 @@ export default function About() {
         <h2 className="display-xl glass-text font-display">
           A little kitchen,
           <br />
-          <span className="glass-text-olive italic">a big family.</span>
+          <span className="glass-text-gold italic">a big family.</span>
         </h2>
         <p className="mt-8 max-w-md leading-relaxed text-stone">
           Piccolino means &ldquo;little one&rdquo; — and that&rsquo;s how this

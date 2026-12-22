@@ -7,7 +7,7 @@
 }
 
 html {
-  background: #0f110a;
+  background: #0d120b;
 }
 
 body {
@@ -16,8 +16,8 @@ body {
 }
 
 ::selection {
-  background: #a8ab6e;
-  color: #0f110a;
+  background: #b3a75f;
+  color: #0d120b;
 }
 
 /* Lenis smooth-scroll plumbing */
@@ -72,8 +72,8 @@ html.lenis body {
   border-radius: inherit;
   pointer-events: none;
   box-shadow:
-    inset 0 0 60px rgba(15, 17, 10, 0.55),
-    inset 0 0 0 1px rgba(236, 231, 216, 0.07);
+    inset 0 0 60px rgba(13, 18, 11, 0.55),
+    inset 0 0 0 1px rgba(236, 229, 216, 0.07);
 }
 
 /* Glossy glass display text — gradient clipped to the glyphs with a hard
@@ -82,32 +82,118 @@ html.lenis body {
   background-image: linear-gradient(
     177deg,
     #ffffff 0%,
-    #f2f4ea 34%,
-    #b9bfa4 49%,
-    #e7ebdb 55%,
-    #fbfcf7 78%,
-    #d7dcc4 100%
+    #f7f2e9 34%,
+    #bbb89c 49%,
+    #e9e7d5 55%,
+    #fdfaf5 78%,
+    #d7d4ba 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
+  /* room for descenders: background-clip cuts y, p and g off without it */
+  padding-bottom: 0.2em;
   filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.45));
 }
-.glass-text-olive {
+.glass-text-gold {
   background-image: linear-gradient(
     177deg,
-    #eef2d6 0%,
-    #cdd694 36%,
-    #7d854a 49%,
-    #c3cc88 55%,
-    #e9eecb 80%,
-    #a9b171 100%
+    #f6f0cf 0%,
+    #d5ca84 36%,
+    #857b3e 49%,
+    #c9bd72 55%,
+    #efe8c0 80%,
+    #b3a75f 100%
   );
+  padding: 0.1em 0.08em 0.2em 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
+}
+
+/* Polished gold and glass surfaces. In the components layer so Tailwind
+   utilities (hidden, inline-block, padding) still win. */
+@layer components {
+  .btn-gold,
+  .btn-ghost {
+    position: relative;
+    overflow: hidden;
+    border-radius: 999px;
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    line-height: 1.25;
+    white-space: nowrap;
+    /* Playfair's default figures dip below the line; phone numbers need these */
+    font-variant-numeric: lining-nums;
+    transition: box-shadow 0.4s ease, filter 0.4s ease, border-color 0.4s ease,
+      background-color 0.4s ease;
+  }
+  .btn-gold {
+    color: #14180b;
+    background: linear-gradient(178deg, #f1eabf 0%, #d2c67e 38%, #a89b50 56%, #c5b96d 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.75),
+      inset 0 -1px 0 rgba(74, 68, 26, 0.35), 0 10px 30px -12px rgba(201, 189, 114, 0.55);
+  }
+  .btn-gold::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 252, 244, 0.7) 50%, transparent 65%);
+    transform: translateX(-110%);
+    pointer-events: none;
+  }
+  .btn-gold:hover {
+    filter: brightness(1.06);
+    box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.85),
+      inset 0 -1px 0 rgba(74, 68, 26, 0.35), 0 14px 38px -10px rgba(213, 202, 132, 0.75);
+  }
+  .btn-gold:hover::after {
+    transform: translateX(110%);
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-ghost {
+    background: rgba(236, 229, 216, 0.05);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+  }
+  .btn-md {
+    font-size: 1.0625rem;
+  }
+  .btn-lg {
+    font-size: 1.25rem;
+  }
+  .btn-xl {
+    font-size: 1.625rem;
+  }
+  .btn-ghost:hover {
+    background: rgba(236, 229, 216, 0.1);
+  }
+  .glass-card {
+    border: 1px solid rgba(236, 229, 216, 0.11);
+    background: linear-gradient(155deg, rgba(255, 246, 230, 0.075) 0%, rgba(255, 246, 230, 0.02) 42%, rgba(179, 167, 95, 0.05) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.14), 0 30px 60px -34px rgba(0, 0, 0, 0.9);
+  }
+  .glass-card-gold {
+    border-color: rgba(201, 189, 114, 0.5);
+    background: linear-gradient(155deg, rgba(213, 202, 132, 0.17) 0%, rgba(179, 167, 95, 0.05) 48%, rgba(179, 167, 95, 0.11) 100%);
+    box-shadow: inset 0 1px 0 rgba(246, 240, 207, 0.32), 0 30px 70px -34px rgba(179, 167, 95, 0.45);
+  }
+  /* fine gold line where one section meets the next */
+  .edge-gold::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 189, 114, 0.55) 50%, transparent);
+  }
+  .map-dark {
+    filter: invert(0.92) hue-rotate(180deg) sepia(0.28) saturate(0.7) contrast(0.92);
+  }
 }
 
 /* Scroll-down indicator */
@@ -129,4 +215,28 @@ html.lenis body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Keyboard skip link — visible only when focused, styled to match the site. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: #b3a75f;
+  color: #0d120b;
+  padding: 0.85rem 1.4rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+/* Visible focus ring for keyboard users across the site. */
+:focus-visible {
+  outline: 2px solid #b3a75f;
+  outline-offset: 3px;
 }

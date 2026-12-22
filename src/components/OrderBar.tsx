@@ -27,13 +27,13 @@ export default function OrderBar() {
         href={site.orderUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex-1 bg-brass py-3.5 text-center font-sans text-xs uppercase tracking-[0.22em] text-ink"
+        className="flex-1 btn-gold btn-md py-3.5 text-center"
       >
         Order Online
       </a>
       <a
         href={site.phoneHref}
-        className="flex-1 border border-cream/30 py-3.5 text-center font-sans text-xs uppercase tracking-[0.22em] text-cream"
+        className="flex-1 btn-ghost btn-md border border-cream/30 py-3.5 text-center text-cream"
       >
         Call
       </a>

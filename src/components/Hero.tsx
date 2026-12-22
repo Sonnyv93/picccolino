@@ -36,22 +36,28 @@ export default function Hero() {
           The storefront at night, sitting behind the wordmark as a faint
           watermark behind the motto and the order buttons. */}
       <div ref={videoRef} className="absolute inset-0 -bottom-[22%]">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,#232a17_0%,#151a0e_45%,#0f110a_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,#25331d_0%,#162013_45%,#0d120b_100%)]" />
+        {/* On phones the photo is sized so the whole sign fits the screen */}
+        <div className="absolute inset-x-0 top-0 h-[62svh] md:h-full">
         <Image
           src="/photos/room/storefront-night.webp"
-          alt="Piccolino Italian Kitchen storefront at night"
+          alt="The lit Piccolino Italian Kitchen storefront at night on Fischer Blvd in Toms River, New Jersey"
           fill
           priority
-          className="object-cover opacity-95"
-          sizes="100vw"
+          className="object-cover object-[53%_50%] opacity-95"
+          sizes="(max-width: 767px) 170vw, 100vw"
         />
-        {/* feather the photo's edges into the olive field */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,transparent_46%,rgba(15,17,10,0.88)_92%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink to-transparent md:hidden" />
+        </div>
+        {/* feather the photo's edges into the dark field */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,transparent_46%,rgba(13,18,11,0.88)_92%)]" />
       </div>
 
       {/* Scrim weighted to the lower half — keeps the sign bright up top while
           the motto and buttons stay readable below */}
-      <div className="absolute inset-0 bg-gradient-to-b from-ink/10 via-ink/35 to-ink" />
+      <div className="absolute inset-0 bg-gradient-to-b from-ink/10 via-ink/30 to-ink" />
+      {/* soft pool of shade behind the words so the small gold type stays readable */}
+      <div className="absolute inset-x-0 bottom-0 h-3/5 bg-[radial-gradient(ellipse_at_50%_55%,rgba(13,18,11,0.72),transparent_68%)]" />
 
       {/* Title */}
       <div className="relative z-20 flex h-full flex-col items-center justify-end px-6 pb-28 text-center md:pb-32">
@@ -59,7 +65,7 @@ export default function Hero() {
           className="eyebrow mb-8"
           initial={reduced ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
           Toms River · New Jersey
         </motion.p>
@@ -74,29 +80,29 @@ export default function Hero() {
         <motion.figure
           initial={reduced ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, delay: 1, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
-          <blockquote className="font-display text-2xl italic text-cream/85 md:text-4xl">
+          <blockquote className="glass-text-gold font-display text-4xl italic md:text-6xl">
             &ldquo;Love at first bite&rdquo;
           </blockquote>
-          <figcaption className="mt-4 font-sans text-[0.65rem] uppercase tracking-[0.3em] text-brass">
+          <figcaption className="mt-2 font-sans text-[0.65rem] uppercase tracking-[0.3em] text-brass">
             — Rockafellas Clam Bar &amp; Grill
           </figcaption>
         </motion.figure>
 
         {/* Primary call to action */}
         <motion.div
-          className="mt-12 flex flex-col items-center gap-4 sm:flex-row"
+          className="mt-9 flex flex-col items-center gap-4 sm:flex-row"
           initial={reduced ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 1.4, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
         >
           <Magnetic>
             <a
               href={site.orderUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block bg-brass px-10 py-4 font-sans text-sm uppercase tracking-[0.25em] text-ink transition-colors duration-300 hover:bg-cream"
+              className="inline-block btn-gold btn-lg px-10 py-4"
             >
               Order Online
             </a>
@@ -104,7 +110,7 @@ export default function Hero() {
           <Magnetic>
             <a
               href={site.phoneHref}
-              className="inline-block border border-cream/30 px-10 py-4 font-sans text-sm uppercase tracking-[0.25em] text-cream transition-colors duration-300 hover:border-cream/70"
+              className="inline-block btn-ghost btn-lg border border-cream/30 px-10 py-4 text-cream hover:border-cream/70"
             >
               Call {site.phone}
             </a>
@@ -115,7 +121,7 @@ export default function Hero() {
           className="mt-6 font-sans text-[0.7rem] uppercase tracking-[0.22em] text-cream/70"
           initial={reduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.7 }}
+          transition={{ duration: 0.8, delay: 0.55 }}
         >
           Reservations by phone from {site.reservations.callFrom} · Lunch walk-in
         </motion.p>
@@ -128,7 +134,7 @@ export default function Hero() {
         className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
         initial={reduced ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.9, duration: 1 }}
+        transition={{ delay: 0.9, duration: 0.8 }}
       >
         <span className="flex h-12 w-7 items-start justify-center rounded-full border border-cream/30 pt-2">
           <span className="scroll-hint-dot h-2 w-[3px] rounded-full bg-brass" />

@@ -5,13 +5,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // olive-green palette (token names kept from the original brass theme)
-        ink: "#0f110a", // near-black olive base
-        surface: "#161a10",
-        cream: "#ece7d8",
-        stone: "#98997e",
-        brass: "#a8ab6e", // olive accent
-        brassDim: "#6e7248",
+        // green-gold accents on a deep green-tinted base
+        ink: "#0d120b", // near-black green base
+        surface: "#151d12",
+        cream: "#ece5d8",
+        stone: "#b0ac95",
+        brass: "#b3a75f", // green-gold accent
+        brassDim: "#7a713d",
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],

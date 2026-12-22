@@ -5,13 +5,13 @@ import Image from "next/image";
 import { gsap, MOTION_OK } from "@/lib/gsap";
 
 const photos = [
-  { src: "/photos/cutouts/burrata-della-nonna.webp", alt: "Burrata Della Nonna — fresh burrata over crispy eggplant with roasted red peppers and balsamic", caption: "Burrata della Nonna", sub: "Antipasti", w: "w-[72vw] md:w-[34vw]" },
-  { src: "/photos/cutouts/steak-shrimp-scampi.webp", alt: "NY strip steak topped with shrimp scampi, linguine aglio e olio, and broccoli rabe", caption: "Steak & Shrimp Scampi", sub: "Secondi", w: "w-[82vw] md:w-[40vw]" },
-  { src: "/photos/cutouts/caprese.webp", alt: "Caprese salad — sliced tomato, fresh mozzarella, basil and balsamic glaze", caption: "Caprese", sub: "Insalate", w: "w-[72vw] md:w-[34vw]" },
-  { src: "/photos/cutouts/carbonara.webp", alt: "Carbonara — spaghetti with pancetta, sweet peas and cream", caption: "Carbonara", sub: "Paste", w: "w-[72vw] md:w-[34vw]" },
-  { src: "/photos/cutouts/marechiara.webp", alt: "Marechiara — fish fillet in seafood sauce ringed with clams and mussels over linguine", caption: "Marechiara", sub: "Seafood Special", w: "w-[82vw] md:w-[40vw]" },
-  { src: "/photos/cutouts/tripe-marinara.webp", alt: "Tripe marinara simmered in tomato sauce with fresh herbs", caption: "Tripe Marinara", sub: "Della Casa", w: "w-[82vw] md:w-[40vw]" },
-  { src: "/photos/cutouts/eggplant-della-nonna.webp", alt: "Eggplant Della Nonna — breaded eggplant layered with fresh mozzarella, roasted red peppers and herbs over greens", caption: "Eggplant Della Nonna", sub: "Antipasti", w: "w-[82vw] md:w-[40vw]" },
+  { src: "/photos/plates/burrata-della-nonna.webp", alt: "Burrata Della Nonna — fresh burrata over crispy eggplant with roasted red peppers and balsamic", caption: "Burrata della Nonna", sub: "Antipasti", w: "w-[72vw] md:w-[34vw]" },
+  { src: "/photos/plates/steak-shrimp-scampi.webp", alt: "NY strip steak topped with shrimp scampi, linguine aglio e olio, and broccoli rabe", caption: "Steak & Shrimp Scampi", sub: "Secondi", w: "w-[82vw] md:w-[40vw]" },
+  { src: "/photos/plates/caprese.webp", alt: "Caprese salad — sliced tomato, fresh mozzarella, basil and balsamic glaze", caption: "Caprese", sub: "Insalate", w: "w-[72vw] md:w-[34vw]" },
+  { src: "/photos/plates/carbonara.webp", alt: "Carbonara — spaghetti with pancetta, sweet peas and cream", caption: "Carbonara", sub: "Paste", w: "w-[72vw] md:w-[34vw]" },
+  { src: "/photos/plates/marechiara.webp", alt: "Marechiara — fish fillet in seafood sauce ringed with clams and mussels over linguine", caption: "Marechiara", sub: "Seafood Special", w: "w-[82vw] md:w-[40vw]" },
+  { src: "/photos/plates/tripe-marinara.webp", alt: "Tripe marinara simmered in tomato sauce with fresh herbs", caption: "Tripe Marinara", sub: "Della Casa", w: "w-[82vw] md:w-[40vw]" },
+  { src: "/photos/plates/eggplant-della-nonna.webp", alt: "Eggplant Della Nonna — breaded eggplant layered with fresh mozzarella, roasted red peppers and herbs over greens", caption: "Eggplant Della Nonna", sub: "Antipasti", w: "w-[82vw] md:w-[40vw]" },
 ];
 
 export default function Gallery() {
@@ -62,25 +62,25 @@ export default function Gallery() {
 
   return (
     <section ref={sectionRef} id="gallery" className="relative overflow-hidden">
-      <div className="absolute left-6 top-24 z-10 md:left-12 md:top-28">
+      <div className="absolute left-6 top-24 z-10 md:left-12 md:top-24">
         <p className="eyebrow mb-3">The Gallery</p>
         <h2 className="glass-text font-display text-4xl md:text-6xl">
-          From our kitchen<span className="glass-text-olive italic">.</span>
+          From our kitchen<span className="glass-text-gold italic">.</span>
         </h2>
       </div>
 
       {/* Horizontal track — falls back to native swipe-scroll for reduced motion */}
-      <div className="flex h-[100svh] items-end pb-14 md:items-center md:pb-0 motion-reduce:overflow-x-auto">
+      <div className="flex h-[100svh] items-end pb-14 md:pb-10 motion-reduce:overflow-x-auto">
         <div ref={trackRef} className="flex w-max gap-5 pl-6 pr-6 will-change-transform md:gap-8 md:pl-12">
           {photos.map((p) => (
             <figure
               key={p.src}
-              className={`relative ${p.w} flex h-[62svh] shrink-0 flex-col items-center justify-center md:h-[72svh]`}
+              className={`relative ${p.w} flex h-[62svh] shrink-0 flex-col items-center justify-center md:h-[66svh]`}
             >
-              {/* olive glow pool under the plate */}
+              {/* gold glow pool under the plate */}
               <div
                 aria-hidden
-                className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_52%,rgba(168,171,110,0.15),transparent_62%)]"
+                className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_52%,rgba(179,167,95,0.15),transparent_62%)]"
               />
               <div className="gallery-parallax relative h-[78%] w-full will-change-transform">
                 <Image

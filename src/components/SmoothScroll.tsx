@@ -25,7 +25,32 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    // Arriving from another page with a #section link: the browser jumps before
+    // the pinned gallery has added its height, so it lands short. Jump again
+    // as soon as that height exists, and once more when the fonts settle, but
+    // never after the visitor has started moving the page themselves.
+    let touched = false;
+    const onTouch = () => (touched = true);
+    const inputs = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    inputs.forEach((e) => window.addEventListener(e, onTouch, { once: true, passive: true }));
+    const toHash = () => {
+      const nav = performance.getEntriesByType("navigation")[0] as
+        | PerformanceNavigationTiming
+        | undefined;
+      const el = document.getElementById(window.location.hash.slice(1));
+      if (!el || touched || nav?.type !== "navigate") return;
+      ScrollTrigger.refresh();
+      lenis.resize();
+      lenis.scrollTo(el, { immediate: true, force: true });
+    };
+    const frame = requestAnimationFrame(toHash);
+    let alive = true;
+    document.fonts.ready.then(() => alive && toHash());
+
     return () => {
+      alive = false;
+      cancelAnimationFrame(frame);
+      inputs.forEach((e) => window.removeEventListener(e, onTouch));
       gsap.ticker.remove(tick);
       lenis.destroy();
     };

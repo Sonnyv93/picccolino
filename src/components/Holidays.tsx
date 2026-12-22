@@ -47,7 +47,7 @@ export default function Holidays() {
     >
       <div
         aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(168,171,110,0.10),transparent_70%)]"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(179,167,95,0.10),transparent_70%)]"
       />
 
       <div className="relative mx-auto max-w-4xl px-6 text-center">
@@ -56,7 +56,7 @@ export default function Holidays() {
         <h2 className="holiday-reveal glass-text mb-6 font-display text-3xl leading-snug md:text-5xl">
           Give us a call before
           <br className="hidden sm:block" />{" "}
-          <span className="glass-text-olive italic">the holidays.</span>
+          <span className="glass-text-gold italic">the holidays.</span>
         </h2>
 
         <p className="holiday-reveal mx-auto mb-10 max-w-xl leading-relaxed text-stone">
@@ -67,7 +67,7 @@ export default function Holidays() {
           <Magnetic>
             <a
               href={site.phoneHref}
-              className="inline-block bg-brass px-9 py-4 font-display text-2xl text-ink transition-colors duration-300 hover:bg-cream"
+              className="inline-block btn-gold btn-xl px-9 py-4"
             >
               {site.phone}
             </a>
@@ -80,7 +80,7 @@ export default function Holidays() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-cream/25 px-5 py-3 font-sans text-xs uppercase tracking-[0.22em] text-cream/85 transition-colors duration-300 hover:border-brass hover:text-brass"
+                className="btn-ghost btn-md border border-cream/25 px-5 py-3 text-cream/85 hover:border-brass hover:text-brass"
               >
                 {s.name}
               </a>

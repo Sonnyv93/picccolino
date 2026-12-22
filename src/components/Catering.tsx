@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap, MOTION_OK } from "@/lib/gsap";
 import Magnetic from "@/components/Magnetic";
+import PageQR from "@/components/PageQR";
 import catering from "@/data/catering.json";
 import { site } from "@/data/site";
 
@@ -45,13 +46,13 @@ export default function Catering() {
     <section
       ref={sectionRef}
       id="catering"
-      className="relative bg-surface py-28 md:py-40"
+      className="edge-gold relative bg-surface py-28 md:py-40"
     >
       <div className="mx-auto max-w-6xl px-6">
         <p className="eyebrow mb-6">Private Parties &amp; Catering</p>
         <h2 className="display-xl glass-text mb-6 font-display">
           Feed everybody
-          <span className="glass-text-olive italic">.</span>
+          <span className="glass-text-gold italic">.</span>
         </h2>
         <p className="mb-16 max-w-lg leading-relaxed text-stone md:mb-24">
           Showers, birthdays, rehearsal dinners, the office party — book the
@@ -63,10 +64,10 @@ export default function Catering() {
           {catering.packages.map((p) => (
             <article
               key={p.price}
-              className={`cat-card flex flex-col rounded-[24px] border p-7 md:p-8 ${
+              className={`cat-card glass-card flex flex-col rounded-[24px] p-7 md:p-8 ${
                 p.featured
-                  ? "border-brass/50 bg-brass/[0.06]"
-                  : "border-cream/10"
+                  ? "glass-card-gold"
+                  : ""
               }`}
             >
               <div className="mb-6 flex items-baseline gap-2">
@@ -170,7 +171,7 @@ export default function Catering() {
           <Magnetic>
             <a
               href={site.phoneHref}
-              className="inline-block bg-brass px-9 py-4 font-sans text-sm uppercase tracking-[0.25em] text-ink transition-colors duration-300 hover:bg-cream"
+              className="inline-block btn-gold btn-lg px-9 py-4"
             >
               Call to book
             </a>
@@ -179,6 +180,35 @@ export default function Catering() {
             {site.phone} — ask for party planning
           </p>
         </div>
+
+        {/* Scan to keep or share the full menus */}
+        <div className="mt-14 grid gap-6 md:grid-cols-2 md:gap-8">
+          <PageQR
+            code="catering"
+            href="/catering"
+            title="Catering menu"
+            text="Scan for every tray and price on your phone."
+          />
+          <PageQR
+            code="private-parties"
+            href="/private-parties"
+            title="Private parties"
+            text="Scan for the per-person party packages."
+          />
+        </div>
+
+        {/* Full, crawlable versions of this section live on their own pages. */}
+        <nav aria-label="More about catering" className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-cream/10 pt-8 text-sm">
+          <a href="/catering" className="text-brass underline underline-offset-4 transition-colors hover:text-cream">
+            See the full catering menu
+          </a>
+          <a href="/private-parties" className="text-brass underline underline-offset-4 transition-colors hover:text-cream">
+            Private party packages
+          </a>
+          <a href="/faq" className="text-stone transition-colors hover:text-cream">
+            Questions &amp; hours
+          </a>
+        </nav>
       </div>
     </section>
   );
