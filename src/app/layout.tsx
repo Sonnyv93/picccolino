@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | Piccolino Italian Kitchen",
   },
   description:
-    "Family-owned Italian restaurant on Fischer Blvd in Toms River, NJ. Handmade pasta, seafood specials, lunch and dinner, catering and private parties for Ocean County and the Jersey Shore. Call (732) 270-2020.",
+    "Family-owned Italian restaurant on Fischer Blvd in Toms River, NJ. Pasta, seafood specials, lunch and dinner, catering and private parties for Ocean County and the Jersey Shore. Call (732) 270-2020.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     siteName: "Piccolino Italian Kitchen",
     title: "Piccolino Italian Kitchen | Italian Restaurant in Toms River, NJ",
     description:
-      "Family-owned Italian restaurant at the Jersey Shore. Handmade pasta, seafood specials, catering and private parties in Toms River, NJ.",
+      "Family-owned Italian restaurant at the Jersey Shore. Pasta, seafood specials, catering and private parties in Toms River, NJ.",
     images: [
       {
         url: "/og/piccolino-storefront.jpg",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Piccolino Italian Kitchen | Toms River, NJ",
     description:
-      "Family-owned Italian restaurant at the Jersey Shore — handmade pasta, seafood specials, catering and private parties.",
+      "Family-owned Italian restaurant at the Jersey Shore — pasta, seafood specials, catering and private parties.",
     images: ["/og/piccolino-storefront.jpg"],
   },
   robots: {
