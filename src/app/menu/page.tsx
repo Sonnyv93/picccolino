@@ -12,11 +12,11 @@ import { breadcrumb, pageMetadata, SITE_URL } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Menu — Lunch & Dinner in Toms River, NJ",
   description:
-    "The full Piccolino Italian Kitchen menu in Toms River, NJ. Lunch appetizers, salads, pastas and specialties, plus dinner antipasti, handmade pasta, chicken, steak and seafood. Order online or call (732) 270-2020.",
+    "The full Piccolino Italian Kitchen menu in Toms River, NJ. Lunch appetizers, salads, pastas and specialties, plus dinner antipasti, pasta, chicken, steak and seafood. Order online or call (732) 270-2020.",
   path: "/menu",
   ogTitle: "Menu | Piccolino Italian Kitchen, Toms River NJ",
   ogDescription:
-    "Lunch and dinner at a family-owned Italian kitchen on Fischer Blvd — handmade pasta, chicken, steak and seafood.",
+    "Lunch and dinner at a family-owned Italian kitchen on Fischer Blvd — pasta, chicken, steak and seafood.",
 });
 
 type Item = { name: string; description?: string; price?: string };
@@ -59,7 +59,7 @@ export default function MenuPage() {
         eyebrow="Lunch & Dinner"
         title="Everything we"
         accent="cook."
-        lede="Lunch runs Monday through Friday, dinner Monday through Saturday. Handmade pasta, chicken, steak and seafood, served in our dining room on Fischer Blvd in Toms River or ordered for pickup."
+        lede="Lunch runs Monday through Friday, dinner Monday through Saturday. Pasta, chicken, steak and seafood, served in our dining room on Fischer Blvd in Toms River or ordered for pickup."
       />
 
       <section className="bg-ink px-6 pb-24 md:pb-32">
