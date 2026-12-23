@@ -55,7 +55,7 @@ export const restaurantJsonLd = {
   url: `${SITE_URL}/`,
   telephone: site.phoneHref.replace("tel:", ""),
   description:
-    "Family-owned Italian restaurant on Fischer Blvd in Toms River, New Jersey, serving lunch and dinner to Ocean County and the Jersey Shore. Handmade pasta, seafood specials, catering and private parties.",
+    "Family-owned Italian restaurant on Fischer Blvd in Toms River, New Jersey, serving lunch and dinner to Ocean County and the Jersey Shore. Pasta, seafood specials, catering and private parties.",
   servesCuisine: ["Italian", "Seafood"],
   // Derived from the published menu (entrées $26–$46), not invented.
   priceRange: "$$",
